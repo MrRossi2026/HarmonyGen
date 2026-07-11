@@ -6,19 +6,22 @@ from harmonygen.importers.text_importer import TextImporter
 
 
 class ImportFactory:
+    """Seleciona automaticamente o importador correto."""
 
     @staticmethod
-    def create(filename: str | Path):
+    def create(filename: str):
 
-        ext = Path(filename).suffix.lower()
+        extension = Path(filename).suffix.lower()
 
-        if ext == ".onsong":
+        if extension == ".onsong":
             return OnSongImporter()
 
-        if ext in [".pro", ".cho", ".chopro", ".crd"]:
+        if extension in (".pro", ".cho", ".chopro", ".crd"):
             return ChordProImporter()
 
-        if ext == ".txt":
+        if extension == ".txt":
             return TextImporter()
 
-        raise ValueError(f"Formato não suportado: {ext}")
+        raise ValueError(
+            f"Formato não suportado: {extension}"
+        )
