@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "harmonygen"
+version = "0.1.0"
+description = "Generate Stage Traxx MIDI events from OnSong and MP3."
+readme = "README.md"
+requires-python = ">=3.9"
+
+authors = [
+    { name = "Marcos Rossi" }
+]
+
+dependencies = []
+
+[project.scripts]
+harmonygen = "harmonygen.main:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
