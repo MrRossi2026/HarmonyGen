@@ -1,7 +1,16 @@
-class OnSongImporter:
+from harmonygen.importers.base import BaseImporter
+from harmonygen.importers.onsong_parser import OnSongParser
+from harmonygen.models import Song
 
-    def load(self, filename):
 
-        print("Importador OnSong")
+class OnSongImporter(BaseImporter):
 
-        print(filename)
+    def __init__(self):
+        self.parser = OnSongParser()
+
+    def load(self, filename: str) -> Song:
+
+        with open(filename, "r", encoding="utf-8") as f:
+            text = f.read()
+
+        return self.parser.parse(text)

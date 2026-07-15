@@ -13,7 +13,9 @@ authors = [
     { name = "Marcos Rossi" }
 ]
 
-dependencies = []
+dependencies = [
+    "PySide6>=6.9"
+]
 
 [project.optional-dependencies]
 dev = [

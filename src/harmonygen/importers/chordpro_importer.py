@@ -1,7 +1,8 @@
-class ChordProImporter:
+from harmonygen.importers.base import BaseImporter
+from harmonygen.models import Song
 
-    def load(self, filename):
 
-        print("Importador ChordPro")
+class ChordProImporter(BaseImporter):
 
-        print(filename)
+    def load(self, filename: str) -> Song:
+        return Song()

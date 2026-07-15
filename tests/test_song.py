@@ -7,4 +7,4 @@ def test_create_song():
 
     assert song.metadata.title == ""
     assert song.metadata.artist == ""
-    assert song.lyrics == ""
+    assert len(song.events) == 0

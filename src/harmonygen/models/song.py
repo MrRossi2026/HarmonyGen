@@ -1,25 +1,31 @@
 """
-Modelos de dados do HarmonyGen.
+Modelo principal de música do HarmonyGen.
 
-Todo importador (OnSong, ChordPro, TXT...)
+Todo importador (OnSong, ChordPro, TXT, etc.)
 deve produzir um objeto Song.
 """
 
 from dataclasses import dataclass, field
 
-
-@dataclass(slots=True)
-class Metadata:
-    title: str = ""
-    artist: str = ""
-    album: str = ""
-    key: str = ""
-    tempo: int = 0
-    capo: int = 0
-    time_signature: str = "4/4"
+from harmonygen.events import BaseEvent
+from harmonygen.models.metadata import Metadata
+from harmonygen.models.section import Section
 
 
 @dataclass(slots=True)
 class Song:
+    """Representação interna de uma música."""
+
     metadata: Metadata = field(default_factory=Metadata)
-    lyrics: str = ""
+    sections: list[Section] = field(default_factory=list)
+
+    @property
+    def events(self) -> list[BaseEvent]:
+        """Compatibilidade temporária com o modelo antigo."""
+
+        events: list[BaseEvent] = []
+
+        for section in self.sections:
+            events.extend(section.events)
+
+        return events

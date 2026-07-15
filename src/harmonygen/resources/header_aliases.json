@@ -1,0 +1,48 @@
+{
+    "title": [
+        "title",
+        "titulo",
+        "título",
+        "titre",
+        "titolo"
+    ],
+
+    "artist": [
+        "artist",
+        "artista",
+        "artiste"
+    ],
+
+    "album": [
+        "album",
+        "álbum",
+        "disco"
+    ],
+
+    "key": [
+        "key",
+        "tom",
+        "tone",
+        "tonalité",
+        "tonalita",
+        "tonalidad"
+    ],
+
+    "tempo": [
+        "tempo",
+        "bpm"
+    ],
+
+    "capo": [
+        "capo"
+    ],
+
+    "time_signature": [
+        "time",
+        "time signature",
+        "compasso",
+        "mesure",
+        "misura",
+        "compás"
+    ]
+}
