@@ -12,7 +12,7 @@ The project emphasizes layered architecture, strong typing, automated testing, a
 
 🚧 **Pre-Alpha**
 
-Current sprint state: **HG-0050 completed**.
+Current sprint state: **HG-0060 completed**.
 
 ## Completed
 
@@ -25,6 +25,16 @@ Current sprint state: **HG-0050 completed**.
 * ✅ First Harmony Engine model layer
 * ✅ Engine decoupled from parser events
 * ✅ Exporters structure
+* ✅ Initial harmonic analysis by section
+* ✅ Initial tonal normalization
+* ✅ Initial harmonic timeline
+* ✅ Initial harmonic diagnostics
+* ✅ Aggregated harmonic summary
+* ✅ Debug JSON exporter
+* ✅ Harmonizer configuration
+* ✅ Initial voice leading
+* ✅ Engine export payload
+* ✅ Initial MIDI event contract
 
 ### Parser
 
@@ -70,6 +80,18 @@ Current sprint state: **HG-0050 completed**.
 * ✅ EngineEventConverter
 * ✅ Parsed chord symbols
 * ✅ Root and bass pitch classes
+* ✅ Section harmonic analysis
+* ✅ Tonal center parsing
+* ✅ Relative harmonic intervals
+* ✅ Initial harmonic degrees
+* ✅ Harmonic timeline events
+* ✅ Harmonic diagnostics
+* ✅ Song-level harmonic summary
+* ✅ HarmonizerConfig
+* ✅ HarmonyVoiceNote
+* ✅ EngineMidiEvent
+* ✅ EngineExportPayload
+* ✅ Debug JSON export
 
 ### Desktop Application
 
@@ -84,7 +106,7 @@ Current sprint state: **HG-0050 completed**.
 * ✅ Parser tests
 * ✅ Builder tests
 * ✅ Engine tests
-* ✅ Current status: `122 passed`
+* ✅ Current status: `162 passed`
 
 ---
 
@@ -112,15 +134,22 @@ HarmonyEngine
     ↓
 EngineSong
     ├── Metadata
+    ├── HarmonizerConfig
+    ├── EngineHarmonySummary
     └── EngineSection
             ├── SectionType
+            ├── SectionHarmonyAnalysis
+            │       └── HarmonicTimelineEvent[]
             └── EngineEvent[]
                     ├── EngineChord
                     └── EngineLyric
     ↓
 EngineResult
+    └── EngineExportPayload
+            └── EngineMidiEvent[]
     ↓
 Exporters
+    └── DebugJsonExporter
 ```
 
 The Engine does not depend on parser objects such as `SyntaxEvent` or `LineType`.
@@ -185,7 +214,7 @@ pytest
 Current status:
 
 ```text
-122 passed
+162 passed
 ```
 
 ---

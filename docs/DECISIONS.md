@@ -252,3 +252,28 @@ A documentação permanece dividida por assunto:
 * Manutenção simples.
 * Melhor rastreabilidade.
 * Menos mistura entre histórico, arquitetura e planejamento.
+
+---
+
+# ADR-0016 - Contrato EngineExportPayload para exportadores
+
+## Decisão
+
+Exportadores devem consumir `EngineResult` e, principalmente, `EngineExportPayload`.
+
+Fluxo:
+
+```text
+HarmonyEngine
+    ↓
+EngineExportPayload
+    ↓
+Exporters
+```
+
+## Motivos
+
+* Evitar que exportadores reconstruam análise harmônica.
+* Centralizar geração inicial de eventos MIDI na Engine.
+* Permitir exportadores diferentes sobre o mesmo contrato.
+* Manter StageTraxx, MIDI File, JSON e debug desacoplados da análise interna.

@@ -6,7 +6,7 @@
 
 # Status Geral
 
-## Concluído até HG-0050
+## Concluído até HG-0060
 
 ### Infraestrutura
 
@@ -74,6 +74,24 @@
 * [x] ChordSymbol
 * [x] ChordSymbolParser
 * [x] Pitch class de raiz e baixo
+* [x] TonalCenter
+* [x] TonalCenterParser
+* [x] HarmonicAnalyzer
+* [x] Análise harmônica inicial por seção
+* [x] Normalização tonal inicial
+* [x] Intervalos relativos à tonalidade
+* [x] Graus harmônicos iniciais
+* [x] Timeline harmônica inicial por seção
+* [x] HarmonyDiagnostic
+* [x] Validação harmônica inicial
+* [x] EngineHarmonySummary
+* [x] Resumo harmônico agregado por música
+* [x] HarmonizerConfig
+* [x] HarmonyVoiceNote
+* [x] VoiceLeadingService
+* [x] EngineMidiEvent
+* [x] EngineExportPayload
+* [x] Contrato final Engine -> Exporters/MIDI
 
 ### Interface
 
@@ -95,7 +113,7 @@
 Estado atual:
 
 ```text
-pytest: 122 passed
+pytest: 162 passed
 GUI smoke: OK
 ```
 
@@ -103,17 +121,17 @@ GUI smoke: OK
 
 # Próxima Sprint
 
-## HG-0051 - Usar acordes analisados na Engine
+## HG-0061 - Exportador StageTraxx inicial
 
 Objetivo inicial:
 
-* iniciar regras harmônicas usando `EngineChord.chord`.
+* começar a transformar o payload da Engine em saída StageTraxx.
 
 Primeiras entregas sugeridas:
 
-* [ ] criar serviço inicial de análise harmônica;
-* [ ] calcular dados derivados por seção;
-* [ ] preparar normalização tonal;
+* [ ] definir formato alvo inicial do StageTraxx;
+* [ ] mapear `EngineMidiEvent` para o formato de saída;
+* [ ] exportar arquivo inicial com eventos de harmonizer;
 * [ ] manter pytest verde e GUI funcionando.
 
 ---
@@ -141,14 +159,14 @@ Possíveis entidades futuras:
 
 ## Harmony Engine
 
-* [ ] Normalização de acordes
-* [ ] Detecção de tonalidade
-* [ ] Graus harmônicos
-* [ ] Validação da música
-* [ ] Voice Leading
-* [ ] Geração automática das vozes
-* [ ] Configuração por harmonizer
-* [ ] Configuração do número de vozes
+* [x] Normalização de acordes
+* [x] Detecção de tonalidade inicial
+* [x] Graus harmônicos
+* [x] Validação da música
+* [x] Voice Leading inicial
+* [x] Geração automática das vozes
+* [x] Configuração por harmonizer
+* [x] Configuração do número de vozes
 
 ## Alinhamento
 
@@ -168,10 +186,10 @@ Possíveis entidades futuras:
 
 ## Exportadores
 
+* [x] Debug JSON
 * [ ] StageTraxx 4
 * [ ] MIDI File
 * [ ] JSON
-* [ ] Debug
 * [ ] XML
 
 ## Interface
@@ -203,6 +221,10 @@ Objetivo:
 
 * análise harmônica funcional;
 * geração da timeline harmônica.
+
+Status:
+
+* concluída na HG-0060.
 
 ## Versão 0.5
 

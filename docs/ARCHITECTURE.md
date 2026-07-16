@@ -17,7 +17,7 @@ Saída prevista:
 
 # Estado Atual
 
-Sprint atual concluída: **HG-0050**.
+Sprint atual concluída: **HG-0060**.
 
 O projeto possui:
 
@@ -29,6 +29,15 @@ O projeto possui:
 * primeira camada da Engine separada dos modelos de domínio;
 * Engine desacoplada dos eventos do parser;
 * acordes da Engine carregando símbolo analisado;
+* análise harmônica inicial por seção;
+* normalização tonal inicial por metadados;
+* timeline harmônica inicial por seção;
+* diagnósticos harmônicos iniciais;
+* resumo harmônico agregado por música;
+* configuração inicial de harmonizer;
+* voice leading inicial;
+* contrato final Engine -> Exporters/MIDI;
+* exportador debug JSON;
 * GUI funcional;
 * testes automatizados verdes.
 
@@ -93,15 +102,23 @@ HarmonyEngine
     ↓
 EngineSong
     ├── Metadata
+    ├── HarmonizerConfig
+    ├── EngineHarmonySummary
     └── EngineSection
             ├── SectionType
+            ├── SectionHarmonyAnalysis
+            │       └── HarmonicTimelineEvent[]
+            │               └── HarmonyVoiceNote[]
             └── EngineEvent[]
                     ├── EngineChord
                     └── EngineLyric
     ↓
 EngineResult
+    └── EngineExportPayload
+            └── EngineMidiEvent[]
     ↓
 Exporters
+    └── DebugJsonExporter
 ```
 
 ---
@@ -180,22 +197,37 @@ Responsabilidade: preparar a representação intermediária que será usada para
 Modelos atuais da Engine:
 
 * `EngineResult`
+* `EngineExportPayload`
 * `EngineSong`
 * `EngineSection`
+* `EngineHarmonySummary`
+* `EngineMidiEvent`
 * `EngineEvent`
 * `EngineChord`
 * `EngineLyric`
+* `SectionHarmonyAnalysis`
+* `HarmonicTimelineEvent`
+* `HarmonyVoiceNote`
+* `HarmonyDiagnostic`
+* `HarmonizerConfig`
+* `TonalCenter`
 * `ChordSymbol`
 
 Serviços atuais:
 
 * `HarmonyEngine`
 * `EngineEventConverter`
+* `HarmonicAnalyzer`
+* `HarmonySummaryBuilder`
+* `VoiceLeadingService`
+* `ExportPayloadBuilder`
 * `ChordSymbolParser`
+* `TonalCenterParser`
 
 Regra importante:
 
 * a Engine não depende de `SyntaxEvent`, `LineType` ou qualquer objeto do parser.
+* exportadores consomem `EngineResult` e `EngineExportPayload`.
 
 ---
 
@@ -216,6 +248,6 @@ Recursos atuais:
 # Validação Atual
 
 ```text
-pytest: 122 passed
+pytest: 162 passed
 GUI: smoke test offscreen OK
 ```

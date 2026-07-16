@@ -2,7 +2,7 @@
 
 ## Objetivo
 
-Este documento descreve os modelos atuais do HarmonyGen até a conclusão da **HG-0050**.
+Este documento descreve os modelos atuais do HarmonyGen até a conclusão da **HG-0060**.
 
 Separações principais:
 
@@ -36,6 +36,8 @@ HarmonyEngine
 EngineSong
     ↓
 EngineResult
+    ↓
+EngineExportPayload
 ```
 
 ---
@@ -218,6 +220,47 @@ Campos:
 ```text
 metadata: Metadata
 sections: list[EngineSection]
+harmonizer_config: HarmonizerConfig
+harmony_summary: EngineHarmonySummary
+```
+
+## EngineHarmonySummary
+
+Resumo harmônico agregado da música.
+
+Campos:
+
+```text
+tonal_center
+section_count
+chord_count
+timeline_event_count
+diagnostics
+timeline
+```
+
+Propriedades:
+
+```text
+has_diagnostics
+warning_count
+error_count
+has_errors
+```
+
+## HarmonizerConfig
+
+Configuração inicial para geração de vozes.
+
+Campos:
+
+```text
+enabled
+voice_count
+midi_channel
+base_octave
+velocity
+preset_name
 ```
 
 ---
@@ -229,6 +272,7 @@ Campos:
 ```text
 name: SectionType
 events: list[EngineEvent]
+harmony: SectionHarmonyAnalysis
 ```
 
 ---
@@ -257,6 +301,131 @@ source_line
 source_column
 symbol
 chord
+```
+
+## SectionHarmonyAnalysis
+
+Dados derivados dos acordes de uma seção.
+
+Campos:
+
+```text
+chords
+tonal_center
+root_pitch_classes
+bass_pitch_classes
+unique_root_pitch_classes
+relative_root_intervals
+harmonic_degrees
+timeline
+diagnostics
+```
+
+Propriedade:
+
+```text
+chord_count
+```
+
+## HarmonicTimelineEvent
+
+Representa um evento harmônico ordenado dentro da seção.
+
+Campos:
+
+```text
+source_line
+source_column
+symbol
+chord
+tonal_center
+root_interval
+harmonic_degree
+voice_notes
+```
+
+## HarmonyVoiceNote
+
+Representa uma nota MIDI gerada para uma voz de harmonizer.
+
+Campos:
+
+```text
+voice_index
+midi_note
+velocity
+channel
+```
+
+## EngineMidiEvent
+
+Evento MIDI inicial produzido pela Engine para exportadores.
+
+Campos:
+
+```text
+event_type
+channel
+note
+velocity
+source_line
+source_column
+symbol
+voice_index
+```
+
+## EngineExportPayload
+
+Contrato final da Engine para exportadores.
+
+Campos:
+
+```text
+audio
+harmonizer_config
+harmony_summary
+midi_events
+```
+
+Propriedade:
+
+```text
+midi_event_count
+```
+
+## TonalCenter
+
+Representa o centro tonal usado para normalização harmônica.
+
+Campos:
+
+```text
+original
+root
+accidental
+mode
+```
+
+Propriedades:
+
+```text
+root_name
+pitch_class
+```
+
+## HarmonyDiagnostic
+
+Representa um aviso ou erro encontrado durante a análise harmônica.
+
+Campos:
+
+```text
+severity
+code
+message
+section_name
+source_line
+source_column
 ```
 
 `chord` é um `ChordSymbol`.
@@ -419,4 +588,4 @@ pitch_class_for_note
 
 # Próxima Evolução
 
-HG-0051 deverá iniciar o uso harmônico de `ChordSymbol` dentro da Engine.
+A próxima fase deve usar `EngineExportPayload` para implementar exportadores reais, começando pelo StageTraxx.

@@ -258,6 +258,293 @@ GUI smoke: OK
 
 ---
 
+# HG-0051 - Análise harmônica inicial por seção
+
+Objetivo:
+
+* começar a usar `EngineChord.chord` para dados harmônicos derivados.
+
+Entregas:
+
+* `SectionHarmonyAnalysis`;
+* `HarmonicAnalyzer`;
+* `EngineSection.harmony`;
+* cálculo de acordes por seção;
+* cálculo de pitch classes de raiz;
+* cálculo de pitch classes de baixo;
+* lista de pitch classes únicas preservando a ordem de ocorrência.
+
+Fluxo adicionado:
+
+```text
+EngineSection.events
+    ↓
+HarmonicAnalyzer
+    ↓
+SectionHarmonyAnalysis
+```
+
+Validação:
+
+```text
+pytest: 125 passed
+```
+
+---
+
+# HG-0052 - Normalização tonal inicial
+
+Objetivo:
+
+* usar a análise por seção para iniciar normalização tonal.
+
+Entregas:
+
+* `TonalCenter`;
+* `TonalCenterParser`;
+* resolução do centro tonal a partir de `metadata.key`;
+* cálculo de intervalos de raiz relativos à tonalidade;
+* cálculo de graus harmônicos cromáticos iniciais.
+
+Fluxo adicionado:
+
+```text
+Song.metadata.key
+    ↓
+TonalCenterParser
+    ↓
+HarmonicAnalyzer
+    ↓
+SectionHarmonyAnalysis.relative_root_intervals
+    ↓
+SectionHarmonyAnalysis.harmonic_degrees
+```
+
+Validação parcial:
+
+```text
+tests/engine tests/music: 54 passed
+```
+
+---
+
+# HG-0053 - Timeline harmônica inicial
+
+Objetivo:
+
+* preservar uma sequência harmônica ordenada por seção para exportações futuras.
+
+Entregas:
+
+* `HarmonicTimelineEvent`;
+* `SectionHarmonyAnalysis.timeline`;
+* eventos de timeline com posição de origem na cifra;
+* eventos de timeline com acorde analisado;
+* eventos de timeline com centro tonal, intervalo relativo e grau harmônico quando houver tonalidade.
+
+Fluxo adicionado:
+
+```text
+EngineChord[]
+    ↓
+HarmonicAnalyzer
+    ↓
+HarmonicTimelineEvent[]
+```
+
+Validação:
+
+```text
+pytest: 141 passed
+```
+
+---
+
+# HG-0054 - Validação harmônica inicial
+
+Objetivo:
+
+* identificar problemas musicais básicos antes da exportação.
+
+Entregas:
+
+* `HarmonyDiagnostic`;
+* tonalidade inválida reportada sem derrubar a Engine;
+* seções sem acordes sinalizadas como aviso;
+* graus harmônicos fora do vocabulário esperado sinalizados como aviso;
+* diagnósticos armazenados em `SectionHarmonyAnalysis`.
+
+Fluxo adicionado:
+
+```text
+HarmonicAnalyzer
+    ↓
+HarmonyDiagnostic[]
+    ↓
+SectionHarmonyAnalysis.diagnostics
+```
+
+Validação parcial:
+
+```text
+tests/engine tests/music: 58 passed
+```
+
+---
+
+# HG-0055 - Resumo harmônico agregado
+
+Objetivo:
+
+* consolidar a análise das seções em um resumo da música.
+
+Entregas:
+
+* `EngineHarmonySummary`;
+* `HarmonySummaryBuilder`;
+* `EngineSong.harmony_summary`;
+* agregação de contagem de seções;
+* agregação de contagem de acordes;
+* agregação da timeline harmônica;
+* agregação dos diagnósticos harmônicos.
+
+Fluxo adicionado:
+
+```text
+EngineSection.harmony[]
+    ↓
+HarmonySummaryBuilder
+    ↓
+EngineSong.harmony_summary
+```
+
+Validação:
+
+```text
+pytest: 145 passed
+```
+
+---
+
+# HG-0056 - Preparação para exportação debug
+
+Objetivo:
+
+* expor a análise harmônica em formato serializável para inspeção.
+
+Entregas:
+
+* `DebugJsonExporter`;
+* serialização de metadados;
+* serialização de seções;
+* serialização de análise harmônica;
+* serialização de timeline;
+* serialização de diagnósticos.
+
+Validação:
+
+```text
+pytest: 162 passed
+```
+
+---
+
+# HG-0057 - Validações harmônicas refinadas
+
+Objetivo:
+
+* tornar diagnósticos mais úteis antes da exportação.
+
+Entregas:
+
+* diagnóstico de tonalidade ausente em seções com acordes;
+* contagem de avisos no resumo harmônico;
+* contagem de erros no resumo harmônico;
+* flag `has_errors`.
+
+---
+
+# HG-0058 - Configuração inicial de harmonizer
+
+Objetivo:
+
+* parametrizar a geração inicial de vozes.
+
+Entregas:
+
+* `HarmonizerConfig`;
+* configuração de número de vozes;
+* configuração de canal MIDI;
+* configuração de oitava base;
+* configuração de velocity;
+* validação dos limites da configuração.
+
+---
+
+# HG-0059 - Voice leading inicial
+
+Objetivo:
+
+* gerar vozes MIDI iniciais a partir da timeline harmônica.
+
+Entregas:
+
+* `HarmonyVoiceNote`;
+* `VoiceLeadingService`;
+* notas por evento harmônico;
+* suporte a tríades maiores, menores, diminutas, aumentadas e suspensas;
+* movimento simples para manter notas próximas entre acordes.
+
+Fluxo adicionado:
+
+```text
+HarmonicTimelineEvent
+    ↓
+VoiceLeadingService
+    ↓
+HarmonyVoiceNote[]
+```
+
+---
+
+# HG-0060 - Contrato final Engine -> Exporters/MIDI
+
+Objetivo:
+
+* consolidar a saída da Engine para exportadores e geração MIDI.
+
+Entregas:
+
+* `EngineMidiEvent`;
+* `EngineExportPayload`;
+* `ExportPayloadBuilder`;
+* `EngineResult.export_payload`;
+* geração inicial de eventos MIDI `note_on`;
+* debug JSON incluindo payload e eventos MIDI.
+
+Fluxo final da Engine:
+
+```text
+HarmonyEngine
+    ↓
+EngineSong
+    ↓
+EngineHarmonySummary
+    ↓
+EngineExportPayload
+    ↓
+Exporters
+```
+
+Validação:
+
+```text
+ruff: passed
+pytest: 162 passed
+```
+
+---
+
 # HG-0050 - Símbolos de acorde analisáveis
 
 Objetivo:
@@ -303,8 +590,8 @@ Arquitetura:
 * 🟢 Parser
 * 🟢 Builders
 * 🟢 Models
-* 🟢 Harmony Engine inicial
-* 🟢 Exporters estrutura
+* 🟢 Harmony Engine concluída até contrato de exportação
+* 🟢 Exporter debug JSON
 
 Parser:
 
@@ -333,6 +620,13 @@ Engine:
 * 🟢 Engine desacoplada do parser
 * 🟢 ChordSymbol
 * 🟢 Pitch class de raiz/baixo
+* 🟢 Análise harmônica por seção
+* 🟢 Timeline harmônica
+* 🟢 Diagnósticos
+* 🟢 Resumo harmônico
+* 🟢 Configuração de harmonizer
+* 🟢 Voice leading inicial
+* 🟢 Payload final para exportadores
 
 Interface:
 
@@ -341,18 +635,18 @@ Interface:
 
 Testes:
 
-* 🟢 122/122 testes aprovados
+* 🟢 162/162 testes aprovados
 
 ---
 
 # Próxima Sprint
 
-## HG-0051
+## HG-0061
 
 Objetivo sugerido:
 
-* iniciar regras harmônicas usando os acordes analisados.
+* iniciar exportação StageTraxx a partir do payload da Engine.
 
 Primeira etapa sugerida:
 
-* criar um serviço inicial de análise harmônica por seção.
+* mapear `EngineMidiEvent` para o formato de saída escolhido.

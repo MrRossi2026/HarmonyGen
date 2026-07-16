@@ -1,7 +1,7 @@
 # HarmonyGen - Functional Specification
 
 **Versão:** 0.4  
-**Estado:** HG-0050 concluída
+**Estado:** HG-0060 concluída
 
 ---
 
@@ -177,22 +177,45 @@ Responsabilidade atual:
 * carregar música via importador;
 * receber `Song`;
 * converter seções e eventos de domínio para modelos da Engine;
+* calcular análise harmônica inicial por seção;
+* normalizar acordes em relação à tonalidade declarada;
+* montar timeline harmônica inicial por seção;
+* registrar diagnósticos harmônicos iniciais;
+* agregar resumo harmônico da música;
+* aplicar configuração inicial de harmonizer;
+* gerar vozes MIDI iniciais;
+* montar payload final para exportadores;
 * retornar `EngineResult`.
 
 Modelos atuais:
 
 * `EngineResult`
+* `EngineExportPayload`
 * `EngineSong`
+* `EngineHarmonySummary`
 * `EngineSection`
+* `EngineMidiEvent`
 * `EngineEvent`
 * `EngineChord`
 * `EngineLyric`
+* `SectionHarmonyAnalysis`
+* `HarmonicTimelineEvent`
+* `HarmonyVoiceNote`
+* `HarmonyDiagnostic`
+* `HarmonizerConfig`
+* `TonalCenter`
 * `ChordSymbol`
 
 Regra:
 
 * a Engine não conhece objetos do parser.
 * `EngineChord` mantém o símbolo original e o símbolo analisado.
+* `SectionHarmonyAnalysis` usa somente eventos e acordes da Engine.
+* quando `metadata.key` existe, a análise calcula intervalos relativos e graus harmônicos iniciais.
+* tonalidade inválida deve ser reportada como diagnóstico, sem interromper a Engine.
+* seções sem acordes e graus inesperados devem ser sinalizados por diagnósticos.
+* `HarmonizerConfig` controla número de vozes, canal MIDI, oitava base e velocity.
+* `EngineExportPayload` é o contrato consumido pelos exportadores.
 
 ---
 
@@ -215,14 +238,17 @@ Tecnologia prevista:
 
 # 12. Geração MIDI
 
-Funcionalidade prevista.
+Implementado inicialmente na Engine.
+
+Eventos atuais:
+
+* Note On;
 
 Eventos previstos:
 
+* Note Off;
 * Program Change;
-* Control Change;
-* Note On;
-* Note Off.
+* Control Change.
 
 O sistema deverá permitir suporte a diferentes harmonizers.
 
@@ -230,7 +256,11 @@ O sistema deverá permitir suporte a diferentes harmonizers.
 
 # 13. Exportadores
 
-Primeira implementação prevista:
+Implementado:
+
+* Debug JSON.
+
+Primeira implementação real prevista:
 
 * StageTraxx 4.
 
@@ -239,7 +269,6 @@ Exportações futuras:
 * MIDI File;
 * JSON;
 * XML;
-* Debug.
 
 ---
 
@@ -303,18 +332,24 @@ Implementado:
 * eventos de domínio;
 * modelos da Engine;
 * Engine desacoplada do parser;
+* análise harmônica;
+* timeline harmônica;
+* diagnósticos;
+* configuração de harmonizer;
+* voice leading inicial;
+* payload de exportação;
+* exportador debug JSON;
 * testes automatizados.
 
 Validação atual:
 
 ```text
-pytest: 122 passed
+pytest: 162 passed
 GUI smoke: OK
 ```
 
-Em desenvolvimento a partir da HG-0051:
+Próxima fase:
 
-* normalização harmônica;
-* geração da timeline;
-* geração MIDI;
-* exportadores.
+* exportador StageTraxx inicial;
+* refinamento de eventos MIDI;
+* formatos de saída finais.
